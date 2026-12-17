@@ -3,11 +3,11 @@
 | | |
 |---|---|
 | Document | SPEC.md |
-| Revision | 0.2 — agreed; M1 + M2 built (v0.1.0) |
+| Revision | 0.3 — M1, M2 done; M3 Windows done (v0.1.0) |
 | Date | 2026-12-17 |
 | Author | Rajiv Tyagi, T&C Technology |
 | Project type | Internal (no costing sheets; User Guide required) |
-| Status | **Agreed 2026-12-17** (O-1…O-8 accepted as proposed). v0.1.0 package built and tested on Linux. |
+| Status | **Agreed 2026-12-17** (O-1…O-8 accepted as proposed). v0.1.0 package built and tested on Linux and Windows 11. |
 
 Working name: **CalcKeys** — *Excel-style keyboard shortcuts for LibreOffice Calc* (O-1).
 Folder `~/Documents/CalcKeys`. "Excel" appears only in descriptions ("for Excel users",
@@ -149,7 +149,7 @@ tests/                       headless soffice + UNO test that each key reaches i
 
 | M | Content | Exit test |
 |---|---|---|
-| ✔ | *Status 2026-12-17: M1 and M2 done. 49 bindings resolve in the Calc shortcut table; 13 real key-press tests pass (`tests/test_keys.py`, throwaway profile, `XToolkitRobot`). `install.sh` install/remove tested. M0 Excel check, M3 Windows, M4 guide outstanding.* | |
+| ✔ | *Status 2026-12-17: M1 and M2 done. 49 bindings resolve in the Calc shortcut table; 13 real key-press tests pass (`tests/test_keys.py`, throwaway profile, `XToolkitRobot`). `install.sh` install/remove tested. **Windows 11 25H2 + LibreOffice 26.2.7.3 (MSI), 2026-12-17:** `install.bat` install, remove and reinstall work; 49/49 bindings and 13/13 key-press tests pass, run with LibreOffice's bundled Python. Outstanding: M0 Excel check, LibreOffice 7.6 test, M4 guide.* | |
 | M0 | Check the Excel column of Appendix A against Microsoft's published list; settle §10 | SPEC Rev 0.2 agreed |
 | M1 | Build script; `.oxt` with direct remaps only (Appendix A, "direct" rows) | Installs on 26.2; each key works by hand and in the test |
 | M2 | F-2 macros (F4, Ctrl+A, Backspace); F-3 key removal (via a no-op macro, since Ctrl+Q is a Global binding and removing the Calc entry would let it through) | Macros run without changing macro security |
@@ -162,6 +162,10 @@ tests/                       headless soffice + UNO test that each key reaches i
 - `build/CalcKeys-<ver>.oxt`: the extension. Double-click, or *Tools ▸ Extension Manager ▸ Add*.
 - `build/CalcKeys-<ver>.zip`: the `.oxt` plus `install.sh` (Linux: per-user, `--all-users`,
   `--remove`), `install.bat` (Windows, CRLF: per-user, `/allusers`, `/remove`), README, LICENSE.
+- The installers do **not** refuse to run while LibreOffice is open: `unopkg` installs into a
+  running profile (as the Extension Manager does), and the change takes effect at the next
+  start. A blocking check was removed after `tasklist` hung on the Windows test VM; the scripts
+  now print a "restart LibreOffice" note instead (Linux: only when `soffice.bin` is running).
 - Public listing on extensions.libreoffice.org (O-2), after M3 and M4. Each release = upload
   of the `.oxt` with its compatible LibreOffice versions. Source on GitHub (O-3) before listing.
 

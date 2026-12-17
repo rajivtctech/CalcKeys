@@ -20,12 +20,8 @@ if not defined UNOPKG (
   pause & exit /b 1
 )
 
-tasklist /fi "imagename eq soffice.bin" 2>nul | find /i "soffice.bin" >nul
-if not errorlevel 1 (
-  echo LibreOffice is running. Close every LibreOffice window ^(and the Quickstarter
-  echo in the system tray^), then run this again.
-  pause & exit /b 1
-)
+rem No "is LibreOffice running?" check: unopkg works while it runs, and the
+rem change takes effect at the next start (tasklist can hang on some PCs).
 
 set OXT=
 for %%f in ("%HERE%CalcKeys-*.oxt") do set OXT=%%f
@@ -33,7 +29,9 @@ for %%f in ("%HERE%CalcKeys-*.oxt") do set OXT=%%f
 if /i "%~1"=="/remove" (
   echo Removing CalcKeys ...
   "%UNOPKG%" remove %EXT_ID%
-  goto done
+  if errorlevel 1 ( echo Something went wrong - see the message above. & pause & exit /b 1 )
+  echo Done. If LibreOffice is open, close it ^(and the Quickstarter^) and start it again.
+  pause & exit /b 0
 )
 if not defined OXT ( echo CalcKeys-*.oxt not found next to this file. & pause & exit /b 1 )
 set SCOPE=
@@ -43,5 +41,5 @@ echo Installing %OXT% ...
 
 :done
 if errorlevel 1 ( echo Something went wrong - see the message above. & pause & exit /b 1 )
-echo Done. Start LibreOffice Calc.
+echo Done. If LibreOffice is open, close it ^(and the Quickstarter^) and start it again.
 pause

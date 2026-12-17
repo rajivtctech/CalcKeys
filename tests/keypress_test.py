@@ -19,7 +19,9 @@ class Keys:
     def press(self, code: int, mods: int = 0, char: str = "\0") -> None:
         self.frame.ComponentWindow.setFocus()
         ev = KeyEvent()
-        ev.KeyCode, ev.Modifiers, ev.KeyChar = code, mods, char
+        ev.KeyCode, ev.Modifiers = code, mods
+        if char != "\0":  # Windows' bundled Python will not convert NUL to a UNO char
+            ev.KeyChar = char
         ev.Source = self.frame.ComponentWindow
         self.robot.keyPress(ev)
         self.robot.keyRelease(ev)

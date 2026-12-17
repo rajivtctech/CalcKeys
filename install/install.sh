@@ -25,10 +25,9 @@ if [ -z "$UNOPKG" ]; then
     exit 1
 fi
 
-if pgrep -u "$(id -u)" -f 'soffice' >/dev/null 2>&1; then
-    echo "LibreOffice is running. Please close every LibreOffice window"
-    echo "(and the Quickstarter, if you use it), then run this again."
-    exit 1
+RESTART_NOTE=""
+if pgrep -u "$(id -u)" -x 'soffice.bin' >/dev/null 2>&1; then
+    RESTART_NOTE="LibreOffice is open: close every LibreOffice window and start it again."
 fi
 
 SCOPE=""
@@ -45,8 +44,10 @@ if [ "$ACTION" = add ]; then
     echo "Installing $(basename "$OXT") ..."
     "$UNOPKG" add $SCOPE --force --suppress-license "$OXT"
     echo "Done. Start LibreOffice Calc: Excel shortcuts are now active."
+    if [ -n "$RESTART_NOTE" ]; then echo "$RESTART_NOTE"; fi
 else
     echo "Removing CalcKeys ..."
     "$UNOPKG" remove $SCOPE "$EXT_ID"
     echo "Done. Calc has its own shortcuts back."
+    if [ -n "$RESTART_NOTE" ]; then echo "$RESTART_NOTE"; fi
 fi
