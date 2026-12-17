@@ -1,0 +1,54 @@
+# CalcKeys mapping table — single source for Accelerators.xcu, key card and User Guide table.
+# key: LibreOffice key name (modifier order SHIFT, MOD1, MOD2; MOD1 = Ctrl, MOD2 = Alt)
+# target: .uno:Command or macro:<SubName> (in Basic library CalcKeys, module Keys)
+# show: label printed on the key card ("-" = alias row, not printed separately)
+#key	target	show	excel	calc_before
+R_MOD1	.uno:FillRight	Ctrl+R	Fill right	Align right
+E_MOD1	macro:NoOp	Ctrl+E	Flash Fill (no Calc equivalent: does nothing)	Align centre
+2_MOD1	.uno:Bold	Ctrl+2	Bold	Line spacing 2
+3_MOD1	.uno:Italic	Ctrl+3	Italic	(none)
+4_MOD1	.uno:Underline	Ctrl+4	Underline	(none)
+5_MOD1	.uno:Strikeout	Ctrl+5	Strikethrough	Line spacing 1.5
+9_MOD1	.uno:HideRow	Ctrl+9	Hide rows	(none)
+0_MOD1	.uno:HideColumn	Ctrl+0	Hide columns	(none)
+9_SHIFT_MOD1	.uno:ShowRow	Ctrl+Shift+9	Unhide rows	(none)
+0_SHIFT_MOD1	.uno:ShowColumn	Ctrl+Shift+0	Unhide columns	(none)
+EQUAL_SHIFT_MOD1	.uno:InsertCell	-	Insert cells (alias form of Ctrl+Shift+=)	(none)
+2_SHIFT_MOD1	.uno:NumberFormatTime	Ctrl+Shift+2	Time format	Scientific format
+6_SHIFT_MOD1	.uno:NumberFormatScientific	Ctrl+Shift+6	Scientific format	General format
+QUOTELEFT_SHIFT_MOD1	.uno:NumberFormatStandard	Ctrl+Shift+`	General format	(none)
+TILDE_MOD1	.uno:NumberFormatStandard	-	General format (alias: Ctrl+~)	(none)
+TILDE_SHIFT_MOD1	.uno:NumberFormatStandard	-	General format (alias)	(none)
+8_SHIFT_MOD1	.uno:SelectData	Ctrl+Shift+8	Select current region	(none)
+MULTIPLY_SHIFT_MOD1	.uno:SelectData	-	Select current region (alias: Ctrl+*)	(none)
+A_MOD1	macro:SelectRegionOrAll	Ctrl+A	Select region, then whole sheet	Select whole sheet
+F_MOD1	.uno:SearchDialog	Ctrl+F	Find (dialog)	Find toolbar
+G_MOD1	.uno:FocusCellAddress	Ctrl+G	Go To (Name Box)	Repeat search
+F5	.uno:FocusCellAddress	F5	Go To (Name Box)	Navigator
+F_SHIFT_MOD1	.uno:FormatCellDialog	Ctrl+Shift+F	Format Cells	Repeat search
+P_SHIFT_MOD1	.uno:FormatCellDialog	Ctrl+Shift+P	Format Cells	Superscript
+T_MOD1	.uno:DefineDBName	Ctrl+T	Create table (Calc: Define Range)	(none)
+L_MOD1	.uno:DefineDBName	Ctrl+L	Create table (Calc: Define Range)	Align left
+V_MOD1_MOD2	.uno:PasteSpecial	Ctrl+Alt+V	Paste Special	(none)
+V_SHIFT_MOD1	.uno:PasteOnlyValue	Ctrl+Shift+V	Paste values	Paste Special
+Q_MOD1	macro:NoOp	Ctrl+Q	Quick Analysis (no Calc equivalent: does nothing)	Quit LibreOffice
+F2_MOD1	.uno:PrintPreview	Ctrl+F2	Print preview	Function Wizard
+F4	macro:F4RepeatOrToggle	F4	Repeat last action; while editing, cycle $A$1 references	Cycle references
+F2_SHIFT	.uno:InsertAnnotation	Shift+F2	Insert / edit note	Focus input line
+F3_SHIFT	.uno:FunctionDialog	Shift+F3	Insert function	Rotate case
+F3	.uno:InsertName	F3	Paste name	(none)
+F3_SHIFT_MOD1	.uno:CreateNames	Ctrl+Shift+F3	Create names from selection	(none)
+F7_SHIFT	.uno:ThesaurusDialog	Shift+F7	Thesaurus	Automatic spell check
+F9_SHIFT	.uno:Calculate	Shift+F9	Calculate	Show precedents
+F9_MOD1_MOD2	.uno:CalculateHard	Ctrl+Alt+F9	Full recalculation	(none)
+F11	.uno:InsertObjectChart	F11	New chart	Styles
+F1_MOD2	.uno:InsertObjectChart	Alt+F1	New chart	(none)
+F11_SHIFT	.uno:Insert	Shift+F11	Insert sheet	Save as template
+F12	.uno:SaveAs	F12	Save As	Group
+F12_SHIFT	.uno:Save	Shift+F12	Save	(none)
+F12_MOD1	.uno:Open	Ctrl+F12	Open	Ungroup
+F12_SHIFT_MOD1	.uno:Print	Ctrl+Shift+F12	Print	(none)
+RIGHT_SHIFT_MOD2	.uno:Group	Alt+Shift+Right	Group	(none)
+LEFT_SHIFT_MOD2	.uno:Ungroup	Alt+Shift+Left	Ungroup	(none)
+EQUAL_MOD2	.uno:AutoSum	Alt+=	AutoSum	(none)
+BACKSPACE	macro:ClearAndEdit	Backspace	Clear cell and start editing	Delete Contents dialog
